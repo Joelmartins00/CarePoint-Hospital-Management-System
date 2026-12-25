@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block title %}Record Payment | CarePoint{% endblock %}
+
+{% block content %}
+
+<header class="topbar">
+    <div>
+        <h1>Record Payment</h1>
+        <p>Enter the details of the patient's payment.</p>
+    </div>
+
+    <div class="admin-profile">
+        <div class="avatar">A</div>
+        <span>Administrator</span>
+    </div>
+</header>
+
+{% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+        {% for category, message in messages %}
+            <div class="alert {{ category }}">
+                {{ message }}
+            </div>
+        {% endfor %}
+    {% endif %}
+{% endwith %}
+
+<section class="overview-card">
+
+    <div class="page-heading">
+        <div>
+            <h2>Invoice Information</h2>
+            <p>Review the invoice before recording a payment.</p>
+        </div>
+    </div>
+
+    <div class="form-container">
+
+        <p>
+            <strong>Invoice Number:</strong>
+            {{ invoice.invoice_number }}
+        </p>
+
+        <p>
+            <strong>Patient:</strong>
+            {{ invoice.patient.first_name }}
+            {{ invoice.patient.last_name }}
+        </p>
+
+        <p>
+            <strong>Total Amount:</strong>
+            ₦{{ "%.2f"|format(invoice.total_amount) }}
+        </p>
+
+        <p>
+            <strong>Outstanding Balance:</strong>
+            ₦{{ "%.2f"|format(balance) }}
+        </p>
+
+        <hr>
+
+        <h2>Payment Details</h2>
+
+        <form method="POST">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="amount">Payment Amount (₦)</label>
+
+                    <input
+                        type="number"
+                        id="amount"
+                        name="amount"
+                        min="0.01"
+                        max="{{ balance }}"
+                        step="0.01"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="payment_method">Payment Method</label>
+
+                    <select
+                        id="payment_method"
+                        name="payment_method"
+                        required
+                    >
+                        <option value="">Select Payment Method</option>
+                        <option value="Cash">Cash</option>
+                        <option value="Card">Card</option>
+                        <option value="Bank Transfer">Bank Transfer</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="transaction_reference">
+                        Transaction Reference (Optional)
+                    </label>
+
+                    <input
+                        type="text"
+                        id="transaction_reference"
+                        name="transaction_reference"
+                        placeholder="Enter transaction reference"
+                    >
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+
+                <a
+                    href="{{ url_for('main.view_invoice', invoice_id=invoice.id) }}"
+                    class="secondary-btn"
+                >
+                    Cancel
+                </a>
+
+                <button type="submit" class="primary-btn">
+                    Record Payment
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

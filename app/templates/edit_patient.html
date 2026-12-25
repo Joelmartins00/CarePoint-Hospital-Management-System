@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Patient | CarePoint{% endblock %}
+
+{% block content %}
+
+<header class="topbar">
+    <div>
+        <h1>Edit Patient</h1>
+        <p>Update the patient's registered information.</p>
+    </div>
+
+    <div class="admin-profile">
+        <div class="avatar">A</div>
+        <span>Administrator</span>
+    </div>
+</header>
+
+<section class="content-section">
+
+    <div class="page-heading">
+        <div>
+            <h2>Update Patient Information</h2>
+            <p>Patient: {{ patient.first_name }} {{ patient.last_name }}</p>
+        </div>
+
+        <a href="{{ url_for('main.view_patient', patient_id=patient.id) }}" class="secondary-btn">
+            Back to Patient Details
+        </a>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST" class="patient-form">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="first_name">First Name</label>
+                <input type="text" id="first_name" name="first_name"
+                       value="{{ patient.first_name }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="last_name">Last Name</label>
+                <input type="text" id="last_name" name="last_name"
+                       value="{{ patient.last_name }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number</label>
+                <input type="tel" id="phone" name="phone"
+                       value="{{ patient.phone }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email"
+                       value="{{ patient.email or '' }}">
+            </div>
+
+            <div class="form-group full-width">
+                <label for="address">Address</label>
+                <textarea id="address" name="address" required>{{ patient.address }}</textarea>
+            </div>
+
+        </div>
+
+        <div class="form-actions">
+            <a href="{{ url_for('main.view_patient', patient_id=patient.id) }}"
+               class="secondary-btn">
+                Cancel
+            </a>
+
+            <button type="submit" class="primary-btn">
+                Save Changes
+            </button>
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

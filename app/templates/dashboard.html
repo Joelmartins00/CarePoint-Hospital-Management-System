@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard | CarePoint{% endblock %}
+
+{% block content %}
+
+<header class="topbar">
+    <div>
+        <h1>Dashboard</h1>
+        <p>Welcome to your hospital management system.</p>
+    </div>
+
+    <div class="admin-profile">
+        <div class="avatar">A</div>
+        <span>Administrator</span>
+    </div>
+</header>
+
+<section class="welcome-banner">
+    <div>
+        <h2>Welcome Back, Administrator</h2>
+        <p>Here's an overview of your hospital's activities.</p>
+    </div>
+    <span class="banner-icon">✚</span>
+</section>
+
+<section class="stats-grid">
+
+    <div class="stat-card">
+        <div class="stat-icon blue">P</div>
+        <div>
+            <p>Total Patients</p>
+            <h2>{{ total_patients }}</h2>
+            <small>Registered patients</small>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon green">D</div>
+        <div>
+            <p>Total Doctors</p>
+            <h2>{{ total_doctors }}</h2>
+            <small>Available doctors</small>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon purple">A</div>
+        <div>
+            <p>Appointments</p>
+            <h2>{{ total_appointments }}</h2>
+            <small>All recorded appointments</small>
+        </div>
+    </div>
+
+    <div class="stat-card">
+        <div class="stat-icon orange">₦</div>
+        <div>
+            <p>Total Invoices</p>
+            <h2>{{ total_invoices }}</h2>
+            <small>Generated invoices</small>
+        </div>
+    </div>
+
+</section>
+
+<section class="overview-grid">
+
+    <div class="overview-card">
+        <h3>Hospital Overview</h3>
+        <p>Your hospital's current records at a glance.</p>
+
+        <div class="overview-row">
+            <span>Registered Patients</span>
+            <strong>{{ total_patients }}</strong>
+        </div>
+
+        <div class="overview-row">
+            <span>Registered Doctors</span>
+            <strong>{{ total_doctors }}</strong>
+        </div>
+
+        <div class="overview-row">
+            <span>Total Appointments</span>
+            <strong>{{ total_appointments }}</strong>
+        </div>
+    </div>
+
+    <div class="overview-card billing-card">
+        <h3>Billing Summary</h3>
+        <p>Current invoice information.</p>
+
+        <div class="billing-number">
+            {{ pending_invoices }}
+        </div>
+
+        <span>Unpaid Invoices</span>
+
+        <div class="billing-footer">
+            Total invoices: {{ total_invoices }}
+        </div>
+    </div>
+
+</section>
+
+<footer>
+    <p>CarePoint Hospital Management System &copy; 2026</p>
+</footer>
+
+{% endblock %}

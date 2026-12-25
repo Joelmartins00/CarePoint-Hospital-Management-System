@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block title %}Prescription Management | CarePoint{% endblock %}
+
+{% block content %}
+
+<header class="topbar">
+    <div>
+        <h1>Prescription Management</h1>
+        <p>Create and manage patient prescriptions.</p>
+    </div>
+
+    <div class="admin-profile">
+        <div class="avatar">A</div>
+        <span>Administrator</span>
+    </div>
+</header>
+
+<section class="overview-card">
+
+    <div class="page-heading">
+        <div>
+            <h2>All Prescriptions</h2>
+            <p>{{ prescriptions|length }} prescription records found</p>
+        </div>
+
+        <a href="{{ url_for('main.add_prescription') }}" class="primary-btn">
+            + Create Prescription
+        </a>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form method="GET" action="{{ url_for('main.prescriptions') }}" class="search-form">
+        <input
+            type="text"
+            name="search"
+            placeholder="Search by patient, doctor or medication..."
+            value="{{ search }}"
+        >
+        <button type="submit">Search</button>
+    </form>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    <th>Medication</th>
+                    <th>Dosage</th>
+                    <th>Frequency</th>
+                    <th>Duration</th>
+                    <th>Date Prescribed</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for prescription in prescriptions %}
+                <tr>
+                    <td>{{ prescription.id }}</td>
+
+                    <td>
+                        {{ prescription.patient.first_name }}
+                        {{ prescription.patient.last_name }}
+                    </td>
+
+                    <td>
+                        Dr. {{ prescription.doctor.first_name }}
+                        {{ prescription.doctor.last_name }}
+                    </td>
+
+                    <td>{{ prescription.medication }}</td>
+                    <td>{{ prescription.dosage }}</td>
+                    <td>{{ prescription.frequency }}</td>
+                    <td>{{ prescription.duration }}</td>
+
+                    <td>
+                        {{ prescription.prescribed_at.strftime('%d %B %Y') }}
+                    </td>
+
+                    <td>
+                        <a href="{{ url_for('main.view_prescription', prescription_id=prescription.id) }}" class="btn">
+                            View
+                        </a>
+
+                        <a href="{{ url_for('main.edit_prescription', prescription_id=prescription.id) }}" class="btn">
+                            Edit
+                        </a>
+
+                        <form method="POST"
+                            action="{{ url_for('main.delete_prescription', prescription_id=prescription.id) }}"
+                            style="display:inline;"
+                            onsubmit="return confirm('Are you sure you want to delete this prescription? This action cannot be undone.');">
+
+                            <button type="submit" class="btn"
+                                    style="background-color: #dc2626;">
+                                Delete
+                            </button>
+
+                        </form>
+                    </td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="9" class="empty-state">
+                        No prescription records found.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+{% endblock %}

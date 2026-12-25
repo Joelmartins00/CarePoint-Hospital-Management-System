@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block title %}Register Patient | CarePoint{% endblock %}
+
+{% block content %}
+
+<header class="topbar">
+    <div>
+        <h1>Register Patient</h1>
+        <p>Add a new patient to the hospital database.</p>
+    </div>
+
+    <div class="admin-profile">
+        <div class="avatar">A</div>
+        <span>Administrator</span>
+    </div>
+</header>
+
+<section class="overview-card">
+
+    <div class="page-heading">
+        <div>
+            <h2>Patient Information</h2>
+            <p>Enter the patient's details below.</p>
+        </div>
+
+        <a href="{{ url_for('main.patients') }}" class="secondary-btn">
+            Back to Patients
+        </a>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST" action="{{ url_for('main.add_patient') }}" class="patient-form">
+
+        <div class="form-section-title">
+            Personal Information
+        </div>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="first_name">First Name *</label>
+                <input type="text" id="first_name" name="first_name"
+                       maxlength="80" required>
+            </div>
+
+            <div class="form-group">
+                <label for="last_name">Last Name *</label>
+                <input type="text" id="last_name" name="last_name"
+                       maxlength="80" required>
+            </div>
+
+            <div class="form-group">
+                <label for="date_of_birth">Date of Birth *</label>
+                <input type="date" id="date_of_birth" name="date_of_birth"
+                       max="{{ today }}" required>
+            </div>
+
+            <div class="form-group">
+                <label for="gender">Gender *</label>
+                <select id="gender" name="gender" required>
+                    <option value="">Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="blood_group">Blood Group</label>
+                <select id="blood_group" name="blood_group">
+                    <option value="">Select Blood Group</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="form-section-title">
+            Contact Information
+        </div>
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="phone">Phone Number *</label>
+                <input type="tel" id="phone" name="phone"
+                       maxlength="20" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email"
+                       maxlength="120">
+            </div>
+
+            <div class="form-group full-width">
+                <label for="address">Residential Address *</label>
+                <textarea id="address" name="address"
+                          rows="3" required></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="emergency_contact">Emergency Contact</label>
+                <input type="tel" id="emergency_contact"
+                       name="emergency_contact" maxlength="20">
+            </div>
+
+        </div>
+
+        <div class="form-actions">
+            <a href="{{ url_for('main.patients') }}" class="secondary-btn">
+                Cancel
+            </a>
+
+            <button type="submit" class="primary-btn">
+                Register Patient
+            </button>
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

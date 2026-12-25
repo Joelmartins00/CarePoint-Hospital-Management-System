@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Appointment Details | CarePoint{% endblock %}
+
+{% block content %}
+
+<header class="topbar">
+    <div>
+        <h1>Appointment Details</h1>
+        <p>View the complete appointment information.</p>
+    </div>
+
+    <div class="admin-profile">
+        <div class="avatar">A</div>
+        <span>Administrator</span>
+    </div>
+</header>
+
+<section class="overview-card">
+
+    <div class="page-heading">
+        <div>
+            <h2>Appointment Information</h2>
+            <p>Appointment ID: {{ appointment.id }}</p>
+        </div>
+
+        <a href="{{ url_for('main.appointments') }}" class="secondary-btn">
+            Back to Appointments
+        </a>
+    </div>
+
+    <h3>Patient Information</h3>
+
+    <p>
+        <strong>Patient:</strong>
+        {{ appointment.patient.first_name }}
+        {{ appointment.patient.last_name }}
+    </p>
+
+    <br>
+
+    <h3>Doctor Information</h3>
+
+    <p>
+        <strong>Doctor:</strong>
+        Dr. {{ appointment.doctor.first_name }}
+        {{ appointment.doctor.last_name }}
+    </p>
+
+    <p>
+        <strong>Specialization:</strong>
+        {{ appointment.doctor.specialization }}
+    </p>
+
+    <br>
+
+    <h3>Appointment Information</h3>
+
+    <p>
+        <strong>Date and Time:</strong>
+        {{ appointment.appointment_date.strftime('%d %B %Y, %I:%M %p') }}
+    </p>
+
+    <p><strong>Reason:</strong> {{ appointment.reason }}</p>
+
+    <p><strong>Status:</strong> {{ appointment.status }}</p>
+
+    <div class="form-actions">
+        <a href="{{ url_for('main.edit_appointment', appointment_id=appointment.id) }}"
+           class="primary-btn">
+            Edit Appointment
+        </a>
+
+        <a href="{{ url_for('main.appointments') }}" class="secondary-btn">
+            Back to Appointments
+        </a>
+    </div>
+
+</section>
+
+{% endblock %}

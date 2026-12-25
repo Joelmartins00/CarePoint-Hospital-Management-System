@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}Schedule Appointment | CarePoint{% endblock %}
+
+{% block content %}
+
+<header class="topbar">
+    <div>
+        <h1>Schedule Appointment</h1>
+        <p>Create a new appointment for a patient.</p>
+    </div>
+
+    <div class="admin-profile">
+        <div class="avatar">A</div>
+        <span>Administrator</span>
+    </div>
+</header>
+
+<section class="overview-card">
+
+    <div class="page-heading">
+        <div>
+            <h2>Appointment Information</h2>
+            <p>Provide the details required to schedule an appointment.</p>
+        </div>
+
+        <a href="{{ url_for('main.appointments') }}" class="secondary-btn">
+            Back to Appointments
+        </a>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST" class="patient-form">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="patient_id">Select Patient *</label>
+                <select id="patient_id" name="patient_id" required>
+                    <option value="">Choose a patient</option>
+
+                    {% for patient in patients %}
+                    <option value="{{ patient.id }}">
+                        {{ patient.first_name }} {{ patient.last_name }}
+                    </option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="doctor_id">Select Doctor *</label>
+                <select id="doctor_id" name="doctor_id" required>
+                    <option value="">Choose a doctor</option>
+
+                    {% for doctor in doctors %}
+                    <option value="{{ doctor.id }}">
+                        Dr. {{ doctor.first_name }} {{ doctor.last_name }}
+                        ({{ doctor.specialization }})
+                    </option>
+                    {% endfor %}
+
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="appointment_date">Appointment Date and Time *</label>
+                <input type="datetime-local" id="appointment_date"
+                       name="appointment_date" required>
+            </div>
+
+            <div class="form-group full-width">
+                <label for="reason">Reason for Appointment *</label>
+                <textarea
+                    id="reason"
+                    name="reason"
+                    placeholder="Describe the reason for the appointment..."
+                    required
+                ></textarea>
+            </div>
+
+        </div>
+
+        <div class="form-actions">
+            <a href="{{ url_for('main.appointments') }}" class="secondary-btn">
+                Cancel
+            </a>
+
+            <button type="submit" class="primary-btn">
+                Schedule Appointment
+            </button>
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+
+{% block title %}Patient Details | CarePoint{% endblock %}
+
+{% block content %}
+
+<header class="topbar">
+    <div>
+        <h1>Patient Details</h1>
+        <p>View the patient's registered information.</p>
+    </div>
+
+    <div class="admin-profile">
+        <div class="avatar">A</div>
+        <span>Administrator</span>
+    </div>
+</header>
+
+<section class="content-section">
+
+    <div class="page-heading">
+        <div>
+            <h2>{{ patient.first_name }} {{ patient.last_name }}</h2>
+            <p>Patient ID: {{ patient.id }}</p>
+        </div>
+
+        <a href="{{ url_for('main.patients') }}" class="secondary-btn">
+            Back to Patients
+        </a>
+    </div>
+
+    <div class="overview-card">
+
+        <h3>Personal Information</h3>
+
+        <p><strong>Patient ID:</strong> {{ patient.id }}</p>
+        <p><strong>First Name:</strong> {{ patient.first_name }}</p>
+        <p><strong>Last Name:</strong> {{ patient.last_name }}</p>
+        <p><strong>Date of Birth:</strong> {{ patient.date_of_birth }}</p>
+        <p><strong>Gender:</strong> {{ patient.gender }}</p>
+        <p><strong>Blood Group:</strong> {{ patient.blood_group or "Not provided" }}</p>
+
+        <br>
+
+        <h3>Contact Information</h3>
+
+        <p><strong>Phone:</strong> {{ patient.phone }}</p>
+        <p><strong>Email:</strong> {{ patient.email or "Not provided" }}</p>
+        <p><strong>Address:</strong> {{ patient.address }}</p>
+        <p><strong>Emergency Contact:</strong> {{ patient.emergency_contact or "Not provided" }}</p>
+
+        <br>
+
+        <h3>Registration Information</h3>
+
+        <p>
+            <strong>Registration Date:</strong>
+            {{ patient.created_at.strftime('%d %B %Y') if patient.created_at else "Not available" }}
+        </p>
+
+    </div>
+
+    <div class="form-actions">
+        <a href="{{ url_for('main.edit_patient', patient_id=patient.id) }}" class="primary-btn">
+            Edit Patient
+        </a>
+
+        <a href="{{ url_for('main.patients') }}" class="secondary-btn">
+            Back to Patients
+        </a>
+    </div>
+
+</section>
+
+{% endblock %}

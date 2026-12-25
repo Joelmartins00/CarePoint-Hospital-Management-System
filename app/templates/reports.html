@@ -1,0 +1,183 @@
+{% extends "base.html" %}
+
+{% block title %}Reports | CarePoint{% endblock %}
+
+{% block content %}
+
+<div class="reports-page">
+
+    <div class="reports-header">
+        <div>
+            <span class="reports-label">CAREPOINT ANALYTICS</span>
+            <h1>Hospital Reports</h1>
+            <p>Monitor hospital activities and financial performance.</p>
+        </div>
+        
+
+        <div class="report-date">
+            <span>REPORT OVERVIEW</span>
+            <strong>System Summary</strong>
+        </div>
+    </div>
+
+    <a href="{{ url_for('main.export_reports') }}" class="btn btn-primary">
+         Download CSV Report
+    </a>
+
+    <section class="report-section">
+        <div class="section-heading">
+            <div>
+                <h2>General Overview</h2>
+                <p>A summary of hospital records.</p>
+            </div>
+        </div>
+
+        <div class="report-grid">
+
+            <div class="report-card">
+                <div class="report-icon patients-icon">P</div>
+                <div>
+                    <span>Total Patients</span>
+                    <h3>{{ total_patients }}</h3>
+                    <small>Registered patients</small>
+                </div>
+            </div>
+
+            <div class="report-card">
+                <div class="report-icon doctors-icon">D</div>
+                <div>
+                    <span>Total Doctors</span>
+                    <h3>{{ total_doctors }}</h3>
+                    <small>Registered doctors</small>
+                </div>
+            </div>
+
+            <div class="report-card">
+                <div class="report-icon appointments-icon">A</div>
+                <div>
+                    <span>Total Appointments</span>
+                    <h3>{{ total_appointments }}</h3>
+                    <small>All recorded appointments</small>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="report-section">
+        <div class="section-heading">
+            <div>
+                <h2>Appointment Statistics</h2>
+                <p>Breakdown of appointment statuses.</p>
+            </div>
+        </div>
+
+        <div class="report-grid">
+
+            <div class="report-card">
+                <div class="report-icon scheduled-icon">S</div>
+                <div>
+                    <span>Scheduled</span>
+                    <h3>{{ scheduled_appointments }}</h3>
+                    <small>Upcoming or pending appointments</small>
+                </div>
+            </div>
+
+            <div class="report-card">
+                <div class="report-icon completed-icon">C</div>
+                <div>
+                    <span>Completed</span>
+                    <h3>{{ completed_appointments }}</h3>
+                    <small>Completed appointments</small>
+                </div>
+            </div>
+
+            <div class="report-card">
+                <div class="report-icon cancelled-icon">X</div>
+                <div>
+                    <span>Cancelled</span>
+                    <h3>{{ cancelled_appointments }}</h3>
+                    <small>Cancelled appointments</small>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="report-section">
+        <div class="section-heading">
+            <div>
+                <h2>Billing Statistics</h2>
+                <p>Overview of invoice records and payment statuses.</p>
+            </div>
+        </div>
+
+        <div class="report-grid">
+
+            <div class="report-card">
+                <div class="report-icon invoices-icon">I</div>
+                <div>
+                    <span>Total Invoices</span>
+                    <h3>{{ total_invoices }}</h3>
+                    <small>All generated invoices</small>
+                </div>
+            </div>
+
+            <div class="report-card">
+                <div class="report-icon completed-icon">✓</div>
+                <div>
+                    <span>Paid Invoices</span>
+                    <h3>{{ paid_invoices }}</h3>
+                    <small>Fully paid invoices</small>
+                </div>
+            </div>
+
+            <div class="report-card">
+                <div class="report-icon cancelled-icon">!</div>
+                <div>
+                    <span>Unpaid Invoices</span>
+                    <h3>{{ unpaid_invoices }}</h3>
+                    <small>Invoices awaiting payment</small>
+                </div>
+            </div>
+
+            <div class="report-card">
+                <div class="report-icon scheduled-icon">½</div>
+                <div>
+                    <span>Partially Paid</span>
+                    <h3>{{ partially_paid_invoices }}</h3>
+                    <small>Invoices with outstanding balances</small>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="report-section">
+        <div class="section-heading">
+            <div>
+                <h2>Financial Summary</h2>
+                <p>Revenue and outstanding payments.</p>
+            </div>
+        </div>
+
+        <div class="financial-grid">
+
+            <div class="financial-card revenue-card">
+                <span>Total Revenue Collected</span>
+                <h2>₦{{ "%.2f"|format(total_revenue|float) }}</h2>
+                <p>Money received from recorded payments.</p>
+            </div>
+
+            <div class="financial-card outstanding-card">
+                <span>Outstanding Balance</span>
+                <h2>₦{{ "%.2f"|format(total_outstanding|float) }}</h2>
+                <p>Remaining balance across all invoices.</p>
+            </div>
+
+        </div>
+    </section>
+
+</div>
+
+{% endblock %}

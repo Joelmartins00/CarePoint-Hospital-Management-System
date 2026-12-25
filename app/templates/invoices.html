@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block title %}Billing Management | CarePoint{% endblock %}
+
+{% block content %}
+
+<header class="topbar">
+    <div>
+        <h1>Billing Management</h1>
+        <p>Manage patient invoices and outstanding payments.</p>
+    </div>
+
+    <div class="admin-profile">
+        <div class="avatar">A</div>
+        <span>Administrator</span>
+    </div>
+</header>
+
+<section class="overview-card">
+
+    <div class="page-heading">
+        <div>
+            <h2>All Invoices</h2>
+            <p>{{ invoices|length }} invoice records found</p>
+        </div>
+
+        <a href="{{ url_for('main.add_invoice') }}" class="primary-btn">
+            + Create Invoice
+        </a>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form method="GET" action="{{ url_for('main.invoices') }}" class="search-form">
+        <input
+            type="text"
+            name="search"
+            placeholder="Search by invoice number, patient or description..."
+            value="{{ search }}"
+        >
+        <button type="submit">Search</button>
+    </form>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Invoice No.</th>
+                    <th>Patient</th>
+                    <th>Description</th>
+                    <th>Total Amount</th>
+                    <th>Amount Paid</th>
+                    <th>Balance</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for invoice in invoices %}
+
+                <tr>
+                    <td>{{ invoice.invoice_number }}</td>
+
+                    <td>
+                        {{ invoice.patient.first_name }}
+                        {{ invoice.patient.last_name }}
+                    </td>
+
+                    <td>{{ invoice.description }}</td>
+
+                    <td>₦{{ "%.2f"|format(invoice.total_amount) }}</td>
+
+                    <td>
+                        ₦{{ "%.2f"|format(invoice_balances[invoice.id].total_paid) }}
+                    </td>
+
+                    <td>
+                        ₦{{ "%.2f"|format(invoice_balances[invoice.id].balance) }}
+                    </td>
+
+                    <td>{{ invoice.due_date.strftime('%d %B %Y') }}</td>
+
+                    <td>
+                        {% if invoice.status == "Paid" %}
+                            <span class="status-completed">Paid</span>
+
+                        {% elif invoice.status == "Partially Paid" %}
+                            <span class="status-pending">Partially Paid</span>
+
+                        {% else %}
+                            <span class="status-cancelled">Unpaid</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <a href="{{ url_for('main.view_invoice', invoice_id=invoice.id) }}"
+                           class="btn">
+                            View
+                        </a>
+                    </td>
+                </tr>
+
+                {% else %}
+
+                <tr>
+                    <td colspan="9" class="empty-state">
+                        No invoice records found.
+                    </td>
+                </tr>
+
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+{% endblock %}

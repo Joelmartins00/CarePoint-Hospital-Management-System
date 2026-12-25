@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Server Error | CarePoint{% endblock %}
+
+{% block content %}
+
+<div style="text-align:center; padding:100px 20px;">
+
+    <h1 style="font-size:90px; color:#dc4545; margin:0;">500</h1>
+
+    <h2>Something Went Wrong</h2>
+
+    <p style="color:#718096;">
+        An unexpected error occurred. Please try again later.
+    </p>
+
+    <a href="{{ url_for('main.dashboard') }}" class="btn primary-btn">
+        Return to Dashboard
+    </a>
+
+</div>
+
+{% endblock %}

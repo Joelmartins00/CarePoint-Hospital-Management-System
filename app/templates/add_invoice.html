@@ -1,0 +1,135 @@
+{% extends "base.html" %}
+
+{% block title %}Create Invoice | CarePoint{% endblock %}
+
+{% block content %}
+
+<header class="topbar">
+    <div>
+        <h1>Create Invoice</h1>
+        <p>Generate a new patient invoice.</p>
+    </div>
+
+    <div class="admin-profile">
+        <div class="avatar">A</div>
+        <span>Administrator</span>
+    </div>
+</header>
+
+<section class="overview-card">
+
+    <div class="page-heading">
+        <div>
+            <h2>Invoice Information</h2>
+            <p>Enter the details required to generate an invoice.</p>
+        </div>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <div class="form-container">
+
+        <form method="POST">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label for="patient_id">Patient *</label>
+
+                    <select name="patient_id" id="patient_id" required>
+                        <option value="">Select Patient</option>
+
+                        {% for patient in patients %}
+                            <option value="{{ patient.id }}">
+                                {{ patient.first_name }} {{ patient.last_name }}
+                            </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="appointment_id">Related Appointment (Optional)</label>
+
+                    <select name="appointment_id" id="appointment_id">
+                        <option value="">No Appointment</option>
+
+                        {% for appointment in appointments %}
+                            <option value="{{ appointment.id }}">
+                                #{{ appointment.id }} -
+                                {{ appointment.patient.first_name }}
+                                {{ appointment.patient.last_name }}
+                                ({{ appointment.appointment_date.strftime('%d %b %Y') }})
+                            </option>
+                        {% endfor %}
+
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="total_amount">Total Amount (₦) *</label>
+
+                    <input
+                        type="number"
+                        name="total_amount"
+                        id="total_amount"
+                        min="0.01"
+                        step="0.01"
+                        placeholder="Enter invoice amount"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="due_date">Payment Due Date *</label>
+
+                    <input
+                        type="date"
+                        name="due_date"
+                        id="due_date"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Invoice Description *</label>
+
+                    <textarea
+                        name="description"
+                        id="description"
+                        rows="4"
+                        placeholder="Describe the services or medical expenses..."
+                        required
+                    ></textarea>
+                </div>
+
+            </div>
+
+            <div class="form-actions">
+
+                <a href="{{ url_for('main.invoices') }}"
+                   class="secondary-btn">
+                    Cancel
+                </a>
+
+                <button type="submit" class="primary-btn">
+                    Generate Invoice
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</section>
+
+{% endblock %}

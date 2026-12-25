@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block title %}Prescription Details | CarePoint{% endblock %}
+
+{% block content %}
+
+<header class="topbar">
+    <div>
+        <h1>Prescription Details</h1>
+        <p>View complete prescription information.</p>
+    </div>
+
+    <div class="admin-profile">
+        <div class="avatar">A</div>
+        <span>Administrator</span>
+    </div>
+</header>
+
+<section class="overview-card">
+
+    <div class="page-heading">
+        <div>
+            <h2>Prescription #{{ prescription.id }}</h2>
+            <p>
+                Issued on
+                {{ prescription.prescribed_at.strftime('%d %B %Y, %I:%M %p') }}
+            </p>
+        </div>
+    </div>
+
+    <div class="form-container">
+
+        <h3>Patient Information</h3>
+
+        <p>
+            <strong>Patient Name:</strong>
+            {{ prescription.patient.first_name }}
+            {{ prescription.patient.last_name }}
+        </p>
+
+        <br>
+
+        <h3>Doctor Information</h3>
+
+        <p>
+            <strong>Doctor:</strong>
+            Dr. {{ prescription.doctor.first_name }}
+            {{ prescription.doctor.last_name }}
+        </p>
+
+        <p>
+            <strong>Specialization:</strong>
+            {{ prescription.doctor.specialization }}
+        </p>
+
+        <br>
+
+        <h3>Appointment Information</h3>
+
+        <p>
+            <strong>Appointment ID:</strong>
+            {{ prescription.appointment.id }}
+        </p>
+
+        <p>
+            <strong>Appointment Date:</strong>
+            {{ prescription.appointment.appointment_date.strftime('%d %B %Y, %I:%M %p') }}
+        </p>
+
+        <br>
+
+        <h3>Medication Information</h3>
+
+        <p><strong>Medication:</strong> {{ prescription.medication }}</p>
+
+        <p><strong>Dosage:</strong> {{ prescription.dosage }}</p>
+
+        <p><strong>Frequency:</strong> {{ prescription.frequency }}</p>
+
+        <p><strong>Duration:</strong> {{ prescription.duration }}</p>
+
+        <p>
+            <strong>Additional Instructions:</strong>
+            {{ prescription.instructions or "No additional instructions." }}
+        </p>
+
+        <br>
+
+        <div class="form-actions">
+
+            <a href="{{ url_for('main.edit_prescription', prescription_id=prescription.id) }}"
+               class="btn">
+                Edit Prescription
+            </a>
+
+            <a href="{{ url_for('main.prescriptions') }}"
+               class="btn">
+                Back to Prescriptions
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

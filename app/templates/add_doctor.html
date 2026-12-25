@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Register Doctor | CarePoint{% endblock %}
+
+{% block content %}
+
+<header class="topbar">
+    <div>
+        <h1>Register Doctor</h1>
+        <p>Add a new medical professional to the hospital.</p>
+    </div>
+
+    <div class="admin-profile">
+        <div class="avatar">A</div>
+        <span>Administrator</span>
+    </div>
+</header>
+
+<section class="overview-card">
+
+    <div class="page-heading">
+        <div>
+            <h2>Doctor Information</h2>
+            <p>Enter the doctor's professional and contact details.</p>
+        </div>
+
+        <a href="{{ url_for('main.doctors') }}" class="secondary-btn">
+            Back to Doctors
+        </a>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST" class="patient-form">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="first_name">First Name *</label>
+                <input type="text" id="first_name" name="first_name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="last_name">Last Name *</label>
+                <input type="text" id="last_name" name="last_name" required>
+            </div>
+
+            <div class="form-group">
+                <label for="specialization">Specialization *</label>
+                <input type="text" id="specialization" name="specialization"
+                       placeholder="e.g. Cardiology" required>
+            </div>
+
+            <div class="form-group">
+                <label for="phone">Phone Number *</label>
+                <input type="tel" id="phone" name="phone" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="license_number">Medical License Number *</label>
+                <input type="text" id="license_number" name="license_number" required>
+            </div>
+
+        </div>
+
+        <div class="form-actions">
+            <a href="{{ url_for('main.doctors') }}" class="secondary-btn">
+                Cancel
+            </a>
+
+            <button type="submit" class="primary-btn">
+                Register Doctor
+            </button>
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

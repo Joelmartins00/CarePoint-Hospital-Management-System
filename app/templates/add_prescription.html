@@ -1,0 +1,157 @@
+{% extends "base.html" %}
+
+{% block title %}Create Prescription | CarePoint{% endblock %}
+
+{% block content %}
+
+<header class="topbar">
+    <div>
+        <h1>Create Prescription</h1>
+        <p>Record medication prescribed to a patient.</p>
+    </div>
+
+    <div class="admin-profile">
+        <div class="avatar">A</div>
+        <span>Administrator</span>
+    </div>
+</header>
+
+<section class="overview-card">
+
+    <div class="page-heading">
+        <div>
+            <h2>Prescription Information</h2>
+            <p>Complete the details below to create a prescription.</p>
+        </div>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form method="POST" class="form-grid">
+
+        <div class="form-group">
+            <label for="patient_id">Select Patient</label>
+            <select name="patient_id" id="patient_id" required>
+                <option value="">Choose a patient</option>
+
+                {% for patient in patients %}
+                    <option value="{{ patient.id }}">
+                        {{ patient.first_name }} {{ patient.last_name }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="doctor_id">Select Doctor</label>
+            <select name="doctor_id" id="doctor_id" required>
+                <option value="">Choose a doctor</option>
+
+                {% for doctor in doctors %}
+                    <option value="{{ doctor.id }}">
+                        Dr. {{ doctor.first_name }} {{ doctor.last_name }}
+                        ({{ doctor.specialization }})
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="appointment_id">Select Completed Appointment</label>
+            <select name="appointment_id" id="appointment_id" required>
+                <option value="">Choose an appointment</option>
+
+                {% for appointment in appointments %}
+                    <option value="{{ appointment.id }}">
+                        #{{ appointment.id }} -
+                        {{ appointment.patient.first_name }}
+                        {{ appointment.patient.last_name }}
+                        | Dr. {{ appointment.doctor.first_name }}
+                        {{ appointment.doctor.last_name }}
+                        | {{ appointment.appointment_date.strftime('%d %B %Y') }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="medication">Medication Name</label>
+            <input
+                type="text"
+                name="medication"
+                id="medication"
+                maxlength="150"
+                placeholder="Enter medication name"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="dosage">Dosage</label>
+            <input
+                type="text"
+                name="dosage"
+                id="dosage"
+                maxlength="100"
+                placeholder="e.g. 500mg"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="frequency">Frequency</label>
+            <input
+                type="text"
+                name="frequency"
+                id="frequency"
+                maxlength="100"
+                placeholder="e.g. Twice daily"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="duration">Duration</label>
+            <input
+                type="text"
+                name="duration"
+                id="duration"
+                maxlength="100"
+                placeholder="e.g. 5 days"
+                required
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="instructions">Additional Instructions</label>
+            <textarea
+                name="instructions"
+                id="instructions"
+                rows="4"
+                placeholder="Enter additional instructions (optional)"
+            ></textarea>
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="primary-btn">
+                Create Prescription
+            </button>
+
+            <a href="{{ url_for('main.prescriptions') }}" class="btn">
+                Cancel
+            </a>
+        </div>
+
+    </form>
+
+</section>
+
+{% endblock %}

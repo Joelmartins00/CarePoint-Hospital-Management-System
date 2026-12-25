@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}CarePoint Hospital Management System{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="sidebar">
+
+        <div class="brand">
+            <h2>CarePoint</h2>
+            <p>Hospital Management</p>
+        </div>
+
+        <nav>
+            <a href="{{ url_for('main.dashboard') }}"
+               class="{% if request.endpoint == 'main.dashboard' %}active{% endif %}">
+                Dashboard
+            </a>
+
+            <a href="{{ url_for('main.patients') }}"
+               class="{% if request.endpoint in ['main.patients', 'main.add_patient', 'main.view_patient', 'main.edit_patient'] %}active{% endif %}">
+                Patients
+            </a>
+
+            <a href="{{ url_for('main.doctors') }}"
+               class="{% if request.endpoint in ['main.doctors', 'main.add_doctor', 'main.view_doctor', 'main.edit_doctor'] %}active{% endif %}">
+                Doctors
+            </a>
+
+            <a href="{{ url_for('main.appointments') }}"
+               class="{% if request.endpoint in ['main.appointments', 'main.add_appointment', 'main.view_appointment', 'main.edit_appointment', 'main.complete_appointment', 'main.cancel_appointment'] %}active{% endif %}">
+                Appointments
+            </a>
+
+            <a href="{{ url_for('main.prescriptions') }}"
+               class="{% if request.endpoint in ['main.prescriptions', 'main.add_prescription', 'main.view_prescription', 'main.edit_prescription'] %}active{% endif %}">
+                Prescriptions
+            </a>
+
+            <a href="{{ url_for('main.invoices') }}"
+               class="{% if request.endpoint in ['main.invoices', 'main.add_invoice', 'main.view_invoice', 'main.record_payment'] %}active{% endif %}">
+                Billing
+            </a>
+
+            <a href="{{ url_for('main.reports') }}"
+               class="{% if request.endpoint == 'main.reports' %}active{% endif %}">
+                Reports
+            </a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>Hospital Management System</p>
+            <small>Version 1.0</small>
+        </div>
+
+    </div>
+
+    <main class="main-content">
+
+        {% block content %}{% endblock %}
+
+    </main>
+
+</body>
+</html>

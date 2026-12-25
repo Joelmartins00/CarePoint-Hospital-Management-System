@@ -1,0 +1,154 @@
+{% extends "base.html" %}
+
+{% block title %}Appointment Management | CarePoint{% endblock %}
+
+{% block content %}
+
+<header class="topbar">
+    <div>
+        <h1>Appointment Management</h1>
+        <p>Schedule and manage patient appointments.</p>
+    </div>
+
+    <div class="admin-profile">
+        <div class="avatar">A</div>
+        <span>Administrator</span>
+    </div>
+</header>
+
+<section class="overview-card">
+
+    <div class="page-heading">
+        <div>
+            <h2>All Appointments</h2>
+            <p>{{ appointments|length }} appointment records found</p>
+        </div>
+
+        <a href="{{ url_for('main.add_appointment') }}" class="primary-btn">
+            + Schedule Appointment
+        </a>
+    </div>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="alert {{ category }}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <form method="GET" action="{{ url_for('main.appointments') }}" class="search-form">
+        <input
+            type="text"
+            name="search"
+            placeholder="Search by patient, doctor or appointment reason..."
+            value="{{ search }}"
+        >
+        <button type="submit">Search</button>
+    </form>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Patient</th>
+                    <th>Doctor</th>
+                    <th>Date and Time</th>
+                    <th>Reason</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for appointment in appointments %}
+                <tr>
+                    <td>{{ appointment.id }}</td>
+
+                    <td>
+                        {{ appointment.patient.first_name }}
+                        {{ appointment.patient.last_name }}
+                    </td>
+
+                    <td>
+                        Dr. {{ appointment.doctor.first_name }}
+                        {{ appointment.doctor.last_name }}
+                    </td>
+
+                    <td>{{ appointment.appointment_date.strftime('%d %B %Y, %I:%M %p') }}</td>
+
+                    <td>{{ appointment.reason }}</td>
+
+                    <td>
+                        {% if appointment.status == "Completed" %}
+                            <span class="status-completed">Completed</span>
+
+                        {% elif appointment.status == "Cancelled" %}
+                            <span class="status-cancelled">Cancelled</span>
+
+                        {% elif appointment.appointment_date <= current_time %}
+                            <span class="status-pending">Awaiting Completion</span>
+
+                        {% else %}
+                            <span class="status-scheduled">Scheduled</span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <a href="{{ url_for('main.view_appointment', appointment_id=appointment.id) }}" class="btn">
+                            View
+                        </a>
+
+                        <a href="{{ url_for('main.edit_appointment', appointment_id=appointment.id) }}" class="btn">
+                            Edit
+                        </a>
+
+                        {% if appointment.status == "Scheduled" and appointment.appointment_date <= current_time %}
+
+                            <form method="POST"
+                                action="{{ url_for('main.complete_appointment', appointment_id=appointment.id) }}"
+                                style="display:inline;">
+
+                                <button type="submit" class="btn"
+                                    onclick="return confirm('Mark this appointment as completed?')">
+                                    Mark Completed
+                                </button>
+
+                            </form>
+
+                        {% endif %}
+
+                        {% if appointment.status == "Scheduled" %}
+
+                            <form method="POST"
+                                action="{{ url_for('main.cancel_appointment', appointment_id=appointment.id) }}"
+                                style="display:inline;">
+
+                                <button type="submit" class="btn"
+                                    onclick="return confirm('Are you sure you want to cancel this appointment?')">
+                                    Cancel
+                                </button>
+
+                            </form>
+
+                        {% endif %}
+                    </td>
+                </tr>
+
+                {% else %}
+                <tr>
+                    <td colspan="7" class="empty-state">
+                        No appointment records found.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</section>
+
+{% endblock %}

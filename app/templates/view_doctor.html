@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+
+{% block title %}Doctor Details | CarePoint{% endblock %}
+
+{% block content %}
+
+<header class="topbar">
+    <div>
+        <h1>Doctor Details</h1>
+        <p>View the doctor's professional information.</p>
+    </div>
+
+    <div class="admin-profile">
+        <div class="avatar">A</div>
+        <span>Administrator</span>
+    </div>
+</header>
+
+<section class="overview-card">
+
+    <div class="page-heading">
+        <div>
+            <h2>Dr. {{ doctor.first_name }} {{ doctor.last_name }}</h2>
+            <p>Doctor ID: {{ doctor.id }}</p>
+        </div>
+
+        <a href="{{ url_for('main.doctors') }}" class="secondary-btn">
+            Back to Doctors
+        </a>
+    </div>
+
+    <h3>Professional Information</h3>
+
+    <p><strong>Doctor ID:</strong> {{ doctor.id }}</p>
+    <p><strong>First Name:</strong> {{ doctor.first_name }}</p>
+    <p><strong>Last Name:</strong> {{ doctor.last_name }}</p>
+    <p><strong>Specialization:</strong> {{ doctor.specialization }}</p>
+    <p><strong>Medical License Number:</strong> {{ doctor.license_number }}</p>
+
+    <br>
+
+    <h3>Contact Information</h3>
+
+    <p><strong>Phone Number:</strong> {{ doctor.phone }}</p>
+    <p><strong>Email Address:</strong> {{ doctor.email }}</p>
+
+    <br>
+
+    <h3>Registration Information</h3>
+
+    <p>
+        <strong>Registration Date:</strong>
+        {{ doctor.created_at.strftime('%d %B %Y') if doctor.created_at else "Not available" }}
+    </p>
+
+    <div class="form-actions">
+        <a href="{{ url_for('main.edit_doctor', doctor_id=doctor.id) }}" class="primary-btn">
+            Edit Doctor
+        </a>
+
+        <a href="{{ url_for('main.doctors') }}" class="secondary-btn">
+            Back to Doctors
+        </a>
+    </div>
+
+</section>
+
+{% endblock %}
