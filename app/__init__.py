@@ -11,7 +11,10 @@ def create_app():
 
     app.config.from_object(Config)
 
-    os.makedirs(app.instance_path, exist_ok=True)
+    # Create the instance directory only when using SQLite.
+    # Vercel uses PostgreSQL and has a read-only filesystem.
+    if app.config["SQLALCHEMY_DATABASE_URI"].startswith("sqlite"):
+        os.makedirs(app.instance_path, exist_ok=True)
 
     db.init_app(app)
 
