@@ -4,7 +4,7 @@ CarePoint is a web-based Hospital Management System developed with Python and Fl
 
 ## Live Application
 
-https://carepoint-hospital-management-system-anq7pz74b.vercel.app/
+https://carepoint-hospital-managemen-git-780f1d-joels-projects-e80b25e4.vercel.app/
 
 ## GitHub Repository
 
